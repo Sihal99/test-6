@@ -1,0 +1,737 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAVORELL | Wear What Makes You Feel Timeless</title>
+<style>
+:root{
+  --gold:#D6BD99;--ivory:#F4EEE4;--beige:#E5D5C1;
+  --taupe:#C5B7A5;--dark:#292522;--white:#fff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ivory);color:var(--dark);
+  font-family:Georgia,'Times New Roman',serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{background:var(--dark);color:var(--ivory);padding:17px 6%;
+  display:flex;align-items:center;justify-content:space-between;gap:15px;
+  position:sticky;top:0;z-index:5}
+.logo{font-size:27px;letter-spacing:5px;color:var(--gold)}
+nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+nav a{color:var(--ivory);text-decoration:none;font-size:14px}
+nav a:hover{color:var(--gold)}
+nav button,.btn{border:1px solid var(--gold);background:var(--gold);
+  color:var(--dark);padding:11px 18px}
+.hero{min-height:530px;padding:80px 8%;display:flex;align-items:center;
+  background:linear-gradient(90deg,rgba(41,37,34,.86),rgba(41,37,34,.2)),
+  url('https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=1800')
+  center/cover;color:white}
+.hero-content{max-width:560px}
+.hero h1{font-size:clamp(42px,7vw,76px);font-weight:normal;margin:12px 0}
+.hero p{font-size:18px;line-height:1.7}
+.eyebrow{letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-size:12px}
+section{padding:65px 7%}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title h2{font-size:35px;font-weight:normal;margin:8px}
+.section-title p{color:#766d63}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px}
+.product{background:#fff;padding:12px;position:relative}
+.product img{width:100%;height:260px;object-fit:cover;background:var(--beige)}
+.product h3{font-size:19px;font-weight:normal;margin:14px 0 5px}
+.product p{font-family:Arial,sans-serif;font-size:13px;color:#777}
+.price{font-family:Arial,sans-serif;font-weight:bold;margin:10px 0}
+.product button{width:100%;margin-top:8px}
+.tag{font:11px Arial,sans-serif;letter-spacing:1px;color:#8b7254}
+.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:25px}
+input,select,textarea{padding:12px;border:1px solid var(--taupe);
+  background:white;color:var(--dark);width:100%;border-radius:0}
+.controls input,.controls select{max-width:260px}
+.btn-dark{background:var(--dark);color:white;border:1px solid var(--dark);
+  padding:11px 18px}
+.btn-outline{background:transparent;border:1px solid var(--dark);
+  color:var(--dark);padding:10px 16px}
+.btn:disabled,.btn-dark:disabled{opacity:.45;cursor:not-allowed}
+.promo{background:var(--dark);color:var(--ivory);text-align:center}
+.promo h2{font-weight:normal;font-size:35px}
+.promo video{width:100%;max-width:850px;max-height:430px;background:#111}
+.story{max-width:760px;margin:auto;text-align:center;line-height:1.9}
+footer{background:var(--dark);color:var(--ivory);padding:40px 7%;text-align:center}
+footer a{color:var(--gold);margin:0 9px}
+.panel{max-width:850px;margin:35px auto;background:white;padding:25px}
+.panel h2,.panel h3{font-weight:normal}
+.field{margin:13px 0}
+.field label{display:block;margin-bottom:6px;font:13px Arial,sans-serif}
+.modal-bg{position:fixed;inset:0;background:#0009;z-index:10;
+  display:none;align-items:center;justify-content:center;padding:15px}
+.modal{background:var(--ivory);padding:25px;width:100%;max-width:560px;
+  max-height:90vh;overflow:auto;position:relative}
+.close{position:absolute;right:15px;top:10px;border:0;background:none;font-size:25px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+.hidden{display:none!important}
+.notice{padding:12px;background:var(--beige);margin:12px 0;font:14px Arial,sans-serif}
+.card-member{max-width:420px;min-height:225px;margin:20px auto;padding:25px;
+  border-radius:14px;color:#292522;
+  background:linear-gradient(135deg,#f4eee4,#d6bd99 55%,#b49a75);
+  box-shadow:0 12px 30px #29252225;position:relative;overflow:hidden}
+.card-member:after{content:"";position:absolute;width:220px;height:220px;
+  border:1px solid #ffffff77;border-radius:50%;right:-65px;top:50px}
+.card-member .brand{letter-spacing:5px;font-size:21px}
+.card-member .member-name{font-size:23px;margin-top:35px}
+.card-member .tier{font:11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase}
+.card-member .points{font:13px Arial,sans-serif;margin-top:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{padding:10px 14px;border:1px solid var(--taupe);background:white}
+table{width:100%;border-collapse:collapse;font:13px Arial,sans-serif}
+td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}
+.small{font:12px Arial,sans-serif;color:#777}
+@media(max-width:650px){
+ header{flex-direction:column}
+ nav{justify-content:center;gap:12px}
+ .hero{min-height:450px;padding:55px 7%}
+ section{padding:45px 5%}
+ .product img{height:220px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">NAVORELL</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#shop">Shop</a>
+    <a href="#new">New Arrivals</a>
+    <a href="#story">Our Story</a>
+    <button onclick="openCart()">Bag (<span id="cartCount">0</span>)</button>
+    <button onclick="openAccount()">My Account</button>
+  </nav>
+</header>
+
+<main id="store">
+  <div class="hero" id="home">
+    <div class="hero-content">
+      <div class="eyebrow">Champagne Luxury · Soft Elegance</div>
+      <h1>Elegance in Every Detail.</h1>
+      <p>Discover jewellery that celebrates your individuality.
+      Timeless pieces, made to become part of your story.</p>
+      <a href="#shop"><button class="btn">Explore Collection</button></a>
+    </div>
+  </div>
+
+  <section id="shop">
+    <div class="section-title">
+      <div class="eyebrow">The Collection</div>
+      <h2>Find Your Signature</h2>
+      <p>Discover the pieces that make every moment special.</p>
+    </div>
+    <div class="controls">
+      <input id="search" placeholder="Search jewellery..." oninput="renderProducts()">
+      <select id="category" onchange="renderProducts()">
+        <option value="All">All Collections</option>
+        <option value="Rings">Rings</option>
+        <option value="Necklaces">Necklaces</option>
+        <option value="Bracelets">Bracelets</option>
+      </select>
+    </div>
+    <div class="grid" id="products"></div>
+  </section>
+
+  <section id="new">
+    <div class="section-title">
+      <div class="eyebrow">Just Arrived</div>
+      <h2>New Arrivals</h2>
+      <p>Explore our latest additions.</p>
+    </div>
+    <div class="grid" id="newProducts"></div>
+  </section>
+
+  <section class="promo">
+    <div class="eyebrow">The NAVORELL Experience</div>
+    <h2>Beauty in Every Moment.</h2>
+    <p>Discover our latest collection and brand story.</p>
+    <div id="videoArea">
+      <p class="small">Our brand film will appear here.</p>
+    </div>
+  </section>
+
+  <section id="story">
+    <div class="story">
+      <div class="eyebrow">Our Philosophy</div>
+      <h2>Wear What Makes You Feel Timeless.</h2>
+      <p>NAVORELL celebrates the beauty of personal style through
+      elegant jewellery and thoughtful details. Every piece is an
+      opportunity to express who you are.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="logo">NAVORELL</div>
+  <p>Wear What Makes You Feel Timeless.</p>
+  <p id="footerEmail"></p>
+  <div id="socialLinks"></div>
+  <p class="small">© <span id="year"></span> NAVORELL. All rights reserved.</p>
+</footer>
+
+<div class="modal-bg" id="modalBg" onclick="outsideClose(event)">
+  <div class="modal" id="modal">
+    <button class="close" onclick="closeModal()">×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+/* -------------------------------------------------------
+   NAVORELL DEMO STORE
+   This version stores data in this browser only.
+   Do not use this demo for real customer passwords/orders.
+-------------------------------------------------------- */
+
+const DEMO_OWNER_PASSWORD = "12345sihal";
+const STORAGE_KEY = "navorell_v2_store";
+
+const starterProducts = [
+ {id:1,name:"Golden Elegance Ring",sku:"NAV-R001",category:"Rings",
+  price:4500,stock:10,description:"A delicate piece for everyday elegance.",
+  image:"https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=700",
+  visible:true,isNew:true},
+ {id:2,name:"Classic Pearl Necklace",sku:"NAV-N001",category:"Necklaces",
+  price:6200,stock:8,description:"A timeless necklace with a graceful finish.",
+  image:"https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=700",
+  visible:true,isNew:true},
+ {id:3,name:"Golden Charm Bracelet",sku:"NAV-B001",category:"Bracelets",
+  price:3900,stock:12,description:"A refined detail for every occasion.",
+  image:"https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=700",
+  visible:true,isNew:false},
+ {id:4,name:"Minimalist Silver Ring",sku:"NAV-R002",category:"Rings",
+  price:3500,stock:7,description:"Simple, elegant and effortlessly beautiful.",
+  image:"https://images.unsplash.com/photo-1603561596112-0a132b757442?w=700",
+  visible:true,isNew:true}
+];
+
+const defaultSettings = {
+ whatsapp:"",
+ email:"sihaljayawickrema@gmail.com",
+ instagram:"",
+ facebook:"",
+ tiktok:"",
+ youtube:"",
+ bankName:"",
+ accountName:"",
+ accountNumber:"",
+ branch:"",
+ video:"",
+ tagline:"Wear What Makes You Feel Timeless."
+};
+
+let db = loadDB();
+let cart = [];
+let currentUser = null;
+let activeTab = "overview";
+
+function loadDB(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
+  if(saved && saved.products && saved.orders) return saved;
+ }catch(e){}
+ return {
+  products:starterProducts,
+  orders:[],
+  users:[],
+  settings:defaultSettings,
+  nextOrder:1001
+ };
+}
+function saveDB(){
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(db));
+}
+function money(value){
+ return "LKR "+Number(value||0).toLocaleString("en-US");
+}
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+function openModal(html){
+ document.getElementById("modalContent").innerHTML=html;
+ document.getElementById("modalBg").style.display="flex";
+}
+function closeModal(){
+ document.getElementById("modalBg").style.display="none";
+}
+function outsideClose(e){
+ if(e.target.id==="modalBg") closeModal();
+}
+function showNotice(message){
+ alert(message);
+}
+
+function renderProducts(){
+ const search=(document.getElementById("search")?.value||"").toLowerCase();
+ const category=document.getElementById("category")?.value||"All";
+ const list=db.products.filter(p=>p.visible &&
+  (category==="All"||p.category===category) &&
+  (p.name.toLowerCase().includes(search)||
+   p.sku.toLowerCase().includes(search)));
+ document.getElementById("products").innerHTML=list.length?list.map(productHTML).join("")
+ :"<p>No products found.</p>";
+ const newItems=db.products.filter(p=>p.visible&&p.isNew);
+ document.getElementById("newProducts").innerHTML=newItems.length
+ ?newItems.map(productHTML).join(""):"<p>New arrivals coming soon.</p>";
+}
+function productHTML(p){
+ return `<article class="product">
+  <img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}"
+   onerror="this.src='https://placehold.co/600x600/F4EEE4/292522?text=NAVORELL'">
+  <div class="tag">${escapeHTML(p.category)} · ${escapeHTML(p.sku)}</div>
+  <h3>${escapeHTML(p.name)}</h3>
+  <p>${escapeHTML(p.description)}</p>
+  <div class="price">${money(p.price)}</div>
+  <p>${p.stock>0?"In Stock":"Out of Stock"}</p>
+  <button class="btn-dark" ${p.stock<=0?"disabled":""}
+   onclick="addToCart(${p.id})">Add to Bag</button>
+ </article>`;
+}
+function addToCart(id){
+ const p=db.products.find(x=>x.id===id);
+ if(!p||p.stock<=0)return;
+ const item=cart.find(x=>x.id===id);
+ const qty=item?item.qty:0;
+ if(qty>=p.stock){showNotice("Sorry, there is not enough stock.");return;}
+ if(item)item.qty++;else cart.push({id,qty:1});
+ updateCartCount();
+}
+function updateCartCount(){
+ document.getElementById("cartCount").textContent=
+ cart.reduce((sum,x)=>sum+x.qty,0);
+}
+function openCart(){
+ let html="<h2>Your Shopping Bag</h2>";
+ if(!cart.length)html+="<p>Your bag is currently empty.</p>";
+ cart.forEach(item=>{
+  const p=db.products.find(x=>x.id===item.id);
+  if(!p)return;
+  html+=`<div class="notice row">
+   <div><b>${escapeHTML(p.name)}</b><br>${money(p.price)}</div>
+   <div class="row">
+    <button class="btn-outline" onclick="changeQty(${p.id},-1)">−</button>
+    <span>${item.qty}</span>
+    <button class="btn-outline" onclick="changeQty(${p.id},1)">+</button>
+    <button class="btn-outline" onclick="removeCart(${p.id})">Remove</button>
+   </div></div>`;
+ });
+ const total=cart.reduce((s,x)=>{
+  const p=db.products.find(y=>y.id===x.id);return s+(p?p.price*x.qty:0);
+ },0);
+ html+=`<h3>Total: ${money(total)}</h3>
+ <button class="btn" onclick="checkout()" ${cart.length?"":"disabled"}>Continue to Checkout</button>`;
+ openModal(html);
+}
+function changeQty(id,amount){
+ const item=cart.find(x=>x.id===id),p=db.products.find(x=>x.id===id);
+ if(!item||!p)return;
+ if(amount>0&&item.qty>=p.stock){showNotice("Stock limit reached.");return;}
+ item.qty+=amount;
+ if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
+ updateCartCount();openCart();
+}
+function removeCart(id){
+ cart=cart.filter(x=>x.id!==id);updateCartCount();openCart();
+}
+
+function checkout(){
+ if(!cart.length)return;
+ if(!currentUser){
+  openModal(`<h2>Login Required</h2><p>Please sign in or create an account before checkout.</p>
+   <button class="btn" onclick="openAccount()">My Account</button>`);
+  return;
+ }
+ const total=cart.reduce((s,x)=>{
+  const p=db.products.find(y=>y.id===x.id);return s+(p?p.price*x.qty:0);
+ },0);
+ openModal(`<h2>Checkout</h2>
+  <p class="small">Please enter your delivery details.</p>
+  <form onsubmit="placeOrder(event)">
+   <div class="field"><label>Full Name</label><input id="coName" required value="${escapeHTML(currentUser.name)}"></div>
+   <div class="field"><label>Phone Number</label><input id="coPhone" required value="${escapeHTML(currentUser.phone||"")}"></div>
+   <div class="field"><label>Email Address</label><input id="coEmail" type="email" required value="${escapeHTML(currentUser.email)}"></div>
+   <div class="field"><label>Delivery Address</label><textarea id="coAddress" required></textarea></div>
+   <div class="row">
+    <div class="field"><label>City</label><input id="coCity" required></div>
+    <div class="field"><label>Postal Code</label><input id="coPostal" required></div>
+   </div>
+   <div class="notice"><b>Payment method: Bank Transfer</b><br>
+    After placing your order, contact NAVORELL through WhatsApp to receive payment instructions.
+    Your order will remain pending until the payment is checked.</div>
+   <h3>Order Total: ${money(total)}</h3>
+   <button class="btn" type="submit">Place Order</button>
+  </form>`);
+}
+function placeOrder(event){
+ event.preventDefault();
+ const items=cart.map(x=>({...x}));
+ for(const item of items){
+  const p=db.products.find(y=>y.id===item.id);
+  if(!p||p.stock<item.qty){showNotice("A product has insufficient stock. Please update your bag.");return;}
+ }
+ const total=items.reduce((s,x)=>{
+  const p=db.products.find(y=>y.id===x.id);return s+p.price*x.qty;
+ },0);
+ const order={
+  id:db.nextOrder++,userId:currentUser.id,
+  customer:document.getElementById("coName").value.trim(),
+  phone:document.getElementById("coPhone").value.trim(),
+  email:document.getElementById("coEmail").value.trim(),
+  address:document.getElementById("coAddress").value.trim(),
+  city:document.getElementById("coCity").value.trim(),
+  postal:document.getElementById("coPostal").value.trim(),
+  items,total,status:"Pending Payment",paid:false,
+  date:new Date().toLocaleString()
+ };
+ // Demo stock is reduced when an order is placed.
+ items.forEach(x=>{db.products.find(p=>p.id===x.id).stock-=x.qty;});
+ db.orders.push(order);
+ saveDB();cart=[];updateCartCount();renderProducts();closeModal();
+ const message=`Hello NAVORELL, I have placed order #${order.id}. My name is ${order.customer}. Order total: ${money(total)}. Please send me the bank transfer details.`;
+ const phone=db.settings.whatsapp.replace(/\D/g,"");
+ if(phone){
+  window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank");
+ }else{
+  showNotice("Your order has been placed. Please contact NAVORELL to arrange payment.");
+ }
+ openModal(`<h2>Thank you for your order!</h2>
+  <p>Your order number is <b>#${order.id}</b>.</p>
+  <p>Your order is currently pending payment verification.</p>
+  <p>Please contact NAVORELL to arrange your bank transfer.</p>
+  <button class="btn" onclick="closeModal();openAccount()">View My Account</button>`);
+}
+
+/* CUSTOMER ACCOUNTS AND MEMBERSHIP CARD
+   Demo only: passwords are not securely stored here.
+*/
+function openAccount(){
+ if(currentUser){showAccount();return;}
+ openModal(`<h2>My Account</h2>
+  <div class="tabs">
+   <button onclick="accountForm('login')">Sign In</button>
+   <button onclick="accountForm('register')">Create Account</button>
+  </div>
+  <div id="accountFormArea"></div>`);
+ accountForm("login");
+}
+function accountForm(mode){
+ const area=document.getElementById("accountFormArea");
+ if(!area)return;
+ if(mode==="login"){
+  area.innerHTML=`<form onsubmit="loginCustomer(event)">
+   <div class="field"><label>Email</label><input id="loginEmail" type="email" required></div>
+   <div class="field"><label>Password</label><input id="loginPassword" type="password" required></div>
+   <button class="btn" type="submit">Sign In</button>
+  </form>`;
+ }else{
+  area.innerHTML=`<form onsubmit="registerCustomer(event)">
+   <div class="field"><label>Full Name</label><input id="regName" required></div>
+   <div class="field"><label>Email</label><input id="regEmail" type="email" required></div>
+   <div class="field"><label>Phone Number</label><input id="regPhone" required></div>
+   <div class="field"><label>Password</label><input id="regPassword" type="password" minlength="6" required></div>
+   <button class="btn" type="submit">Create Account</button>
+  </form>`;
+ }
+}
+function registerCustomer(e){
+ e.preventDefault();
+ const email=document.getElementById("regEmail").value.trim().toLowerCase();
+ if(db.users.some(u=>u.email===email)){showNotice("An account with this email already exists.");return;}
+ const user={id:Date.now(),name:document.getElementById("regName").value.trim(),
+  email,phone:document.getElementById("regPhone").value.trim(),
+  password:document.getElementById("regPassword").value,
+  points:0,created:new Date().toLocaleDateString()};
+ db.users.push(user);saveDB();currentUser=user;showAccount();
+}
+function loginCustomer(e){
+ e.preventDefault();
+ const email=document.getElementById("loginEmail").value.trim().toLowerCase();
+ const password=document.getElementById("loginPassword").value;
+ const user=db.users.find(u=>u.email===email&&u.password===password);
+ if(!user){showNotice("Incorrect email or password.");return;}
+ currentUser=user;showAccount();
+}
+function tierFor(points){
+ if(points>=1000)return "Diamond";
+ if(points>=500)return "Platinum";
+ return "Gold";
+}
+function showAccount(){
+ const user=db.users.find(u=>currentUser&&u.id===currentUser.id);
+ if(!user){currentUser=null;openAccount();return;}
+ const orders=db.orders.filter(o=>o.userId===user.id);
+ const tier=tierFor(user.points||0);
+ openModal(`<h2>Welcome, ${escapeHTML(user.name)}</h2>
+  <div class="card-member">
+   <div class="brand">NAVORELL</div>
+   <div class="tier">${tier} Member</div>
+   <div class="member-name">${escapeHTML(user.name)}</div>
+   <div class="points">${user.points||0} REWARD POINTS</div>
+   <div class="small">Wear What Makes You Feel Timeless.</div>
+  </div>
+  <p class="small">Membership card · ${escapeHTML(user.email)}</p>
+  <h3>My Orders</h3>
+  ${orders.length?orders.map(o=>`<div class="notice">
+   <b>Order #${o.id}</b> · ${money(o.total)}<br>
+   Status: ${escapeHTML(o.status)} · ${o.paid?"Payment verified":"Payment not verified"}
+  </div>`).join(""):"<p>You have not placed any orders yet.</p>"}
+  <button class="btn-outline" onclick="logoutCustomer()">Sign Out</button>`);
+}
+function logoutCustomer(){
+ currentUser=null;closeModal();showNotice("You have signed out.");
+}
+
+/* OWNER AREA
+   Hidden from normal customer navigation.
+   Visit your website address followed by #owner.
+   This is NOT secure production authentication.
+*/
+function openOwner(){
+ document.getElementById("store").classList.add("hidden");
+ document.querySelector("footer").classList.add("hidden");
+ openModal(`<h2>Owner Access</h2>
+  <p class="small">Authorised access only.</p>
+  <form onsubmit="ownerLogin(event)">
+   <div class="field"><label>Owner Password</label>
+    <input id="ownerPassword" type="password" autocomplete="current-password" required>
+   </div>
+   <button class="btn" type="submit">Sign In</button>
+  </form>`);
+}
+function ownerLogin(e){
+ e.preventDefault();
+ if(document.getElementById("ownerPassword").value!==DEMO_OWNER_PASSWORD){
+  showNotice("Incorrect password.");return;
+ }
+ closeModal();showDashboard();
+}
+function showStore(){
+ document.getElementById("store").classList.remove("hidden");
+ document.querySelector("footer").classList.remove("hidden");
+}
+function showDashboard(){
+ showStore();
+ document.getElementById("store").classList.add("hidden");
+ document.querySelector("footer").classList.add("hidden");
+ openModal(`<h2>NAVORELL · Owner Dashboard</h2>
+  <div class="tabs">
+   <button onclick="dashboardTab('overview')">Overview</button>
+   <button onclick="dashboardTab('products')">Products & Stock</button>
+   <button onclick="dashboardTab('orders')">Orders</button>
+   <button onclick="dashboardTab('customers')">Customers</button>
+   <button onclick="dashboardTab('settings')">Settings</button>
+  </div>
+  <div id="dashboardContent"></div>
+  <hr>
+  <button class="btn-outline" onclick="ownerLogout()">Exit Dashboard</button>`);
+ dashboardTab("overview");
+}
+function ownerLogout(){
+ closeModal();showStore();location.hash="";
+}
+function dashboardTab(tab){
+ activeTab=tab;
+ const area=document.getElementById("dashboardContent");
+ if(!area)return;
+ if(tab==="overview"){
+  area.innerHTML=`<h3>Store Overview</h3>
+   <div class="grid">
+    <div class="notice">Products<br><b>${db.products.length}</b></div>
+    <div class="notice">Orders<br><b>${db.orders.length}</b></div>
+    <div class="notice">Customers<br><b>${db.users.length}</b></div>
+    <div class="notice">Pending Payments<br><b>${db.orders.filter(o=>!o.paid).length}</b></div>
+   </div>`;
+ }
+ if(tab==="products"){
+  area.innerHTML=`<h3>Products & Stock</h3>
+   <button class="btn" onclick="productEditor()">Add New Product</button>
+   ${db.products.map(p=>`<div class="notice">
+    <b>${escapeHTML(p.name)}</b> · ${money(p.price)}<br>
+    SKU: ${escapeHTML(p.sku)} · Stock: ${p.stock} · ${p.visible?"Visible":"Hidden"}
+    <div class="row" style="margin-top:10px">
+     <button class="btn-outline" onclick="productEditor(${p.id})">Edit</button>
+     <button class="btn-outline" onclick="changeStock(${p.id})">Stock</button>
+     <button class="btn-outline" onclick="toggleProduct(${p.id})">${p.visible?"Hide":"Show"}</button>
+     <button class="btn-outline" onclick="deleteProduct(${p.id})">Delete</button>
+    </div>
+   </div>`).join("")}`;
+ }
+ if(tab==="orders"){
+  area.innerHTML=`<h3>Customer Orders</h3>`+
+  (db.orders.length?db.orders.map(o=>`<div class="notice">
+   <b>Order #${o.id}</b> · ${money(o.total)}<br>
+   ${escapeHTML(o.customer)} · ${escapeHTML(o.phone)}<br>
+   ${escapeHTML(o.address)}, ${escapeHTML(o.city)}<br>
+   <b>${escapeHTML(o.status)}</b> · ${o.paid?"Payment verified":"Payment pending"}
+   <div class="row" style="margin-top:10px">
+    <button class="btn-outline" onclick="verifyPayment(${o.id})">Verify Payment</button>
+    <select onchange="updateOrderStatus(${o.id},this.value)">
+     ${["Pending Payment","Processing","Shipped","Completed","Cancelled"].map(s=>
+      `<option ${o.status===s?"selected":""}>${s}</option>`).join("")}
+    </select>
+   </div>
+   <p class="small">Items: ${o.items.map(i=>{
+    const p=db.products.find(x=>x.id===i.id);return p?escapeHTML(p.name)+" × "+i.qty:"Product";
+   }).join(", ")}</p>
+  </div>`).join(""):"<p>No orders yet.</p>");
+ }
+ if(tab==="customers"){
+  area.innerHTML=`<h3>Customer Accounts</h3>`+
+  (db.users.length?db.users.map(u=>`<div class="notice">
+   <b>${escapeHTML(u.name)}</b><br>${escapeHTML(u.email)}<br>
+   ${escapeHTML(u.phone||"")} · ${u.points||0} points · ${tierFor(u.points||0)}
+  </div>`).join(""):"<p>No customers registered yet.</p>");
+ }
+ if(tab==="settings"){
+  const s=db.settings;
+  area.innerHTML=`<h3>Website Settings</h3>
+   <form onsubmit="saveSettings(event)">
+    ${settingField("WhatsApp Number","whatsapp",s.whatsapp)}
+    ${settingField("Contact Email","email",s.email)}
+    ${settingField("Instagram URL","instagram",s.instagram)}
+    ${settingField("Facebook URL","facebook",s.facebook)}
+    ${settingField("TikTok URL","tiktok",s.tiktok)}
+    ${settingField("YouTube URL","youtube",s.youtube)}
+    ${settingField("Marketing Video URL (MP4)","video",s.video)}
+    ${settingField("Bank Name","bankName",s.bankName)}
+    ${settingField("Account Name","accountName",s.accountName)}
+    ${settingField("Account Number","accountNumber",s.accountNumber)}
+    ${settingField("Bank Branch","branch",s.branch)}
+    <div class="field"><label>Tagline</label><input id="set_tagline" value="${escapeHTML(s.tagline)}"></div>
+    <button class="btn" type="submit">Save Settings</button>
+   </form>
+   <p class="small">Use a direct MP4 video URL for the marketing video.</p>`;
+ }
+}
+function settingField(label,key,value){
+ return `<div class="field"><label>${label}</label>
+ <input id="set_${key}" value="${escapeHTML(value||"")}"></div>`;
+}
+function saveSettings(e){
+ e.preventDefault();
+ ["whatsapp","email","instagram","facebook","tiktok","youtube","video",
+  "bankName","accountName","accountNumber","branch","tagline"].forEach(k=>{
+   db.settings[k]=document.getElementById("set_"+k).value.trim();
+  });
+ saveDB();applySettings();showNotice("Settings saved.");dashboardTab("settings");
+}
+function productEditor(id){
+ const p=id?db.products.find(x=>x.id===id):{
+  name:"",sku:"",category:"Rings",price:0,stock:0,
+  description:"",image:"",visible:true,isNew:false
+ };
+ openModal(`<h2>${id?"Edit Product":"Add Product"}</h2>
+  <form onsubmit="saveProduct(event,${id||"null"})">
+   ${editorField("Product Name","pName",p.name)}
+   ${editorField("SKU","pSku",p.sku)}
+   <div class="field"><label>Category</label><select id="pCategory">
+    ${["Rings","Necklaces","Bracelets"].map(c=>`<option ${p.category===c?"selected":""}>${c}</option>`).join("")}
+   </select></div>
+   ${editorField("Price (LKR)","pPrice",p.price,"number")}
+   ${editorField("Stock Quantity","pStock",p.stock,"number")}
+   ${editorField("Image URL","pImage",p.image)}
+   <div class="field"><label>Description</label><textarea id="pDescription">${escapeHTML(p.description)}</textarea></div>
+   <div class="field"><label><input style="width:auto" id="pNew" type="checkbox" ${p.isNew?"checked":""}> New Arrival</label></div>
+   <button class="btn" type="submit">Save Product</button>
+  </form>`);
+}
+function editorField(label,id,value,type="text"){
+ return `<div class="field"><label>${label}</label><input id="${id}" type="${type}" value="${escapeHTML(value)}" required></div>`;
+}
+function saveProduct(e,id){
+ e.preventDefault();
+ const data={
+  name:document.getElementById("pName").value.trim(),
+  sku:document.getElementById("pSku").value.trim(),
+  category:document.getElementById("pCategory").value,
+  price:Number(document.getElementById("pPrice").value),
+  stock:Number(document.getElementById("pStock").value),
+  image:document.getElementById("pImage").value.trim(),
+  description:document.getElementById("pDescription").value.trim(),
+  isNew:document.getElementById("pNew").checked
+ };
+ if(data.price<0||data.stock<0){showNotice("Price and stock cannot be negative.");return;}
+ if(id){
+  Object.assign(db.products.find(p=>p.id===id),data);
+ }else{
+  db.products.push({id:Date.now(),...data,visible:true});
+ }
+ saveDB();closeModal();renderProducts();showDashboard();dashboardTab("products");
+}
+function changeStock(id){
+ const p=db.products.find(x=>x.id===id);
+ const value=prompt("Enter the new stock quantity:",p.stock);
+ if(value===null)return;
+ const qty=Number(value);
+ if(!Number.isInteger(qty)||qty<0){showNotice("Enter a valid stock quantity.");return;}
+ p.stock=qty;saveDB();dashboardTab("products");renderProducts();
+}
+function toggleProduct(id){
+ const p=db.products.find(x=>x.id===id);p.visible=!p.visible;
+ saveDB();dashboardTab("products");renderProducts();
+}
+function deleteProduct(id){
+ if(!confirm("Delete this product?"))return;
+ db.products=db.products.filter(x=>x.id!==id);
+ saveDB();dashboardTab("products");renderProducts();
+}
+function verifyPayment(id){
+ const o=db.orders.find(x=>x.id===id);
+ if(!o)return;
+ if(o.paid){showNotice("This payment is already verified.");return;}
+ if(!confirm("Have you checked your bank account and confirmed that the full payment was received?"))return;
+ o.paid=true;
+ // Demo loyalty points: 1 point per LKR 100 spent.
+ const user=db.users.find(u=>u.id===o.userId);
+ if(user)user.points=(user.points||0)+Math.floor(o.total/100);
+ saveDB();dashboardTab("orders");
+}
+function updateOrderStatus(id,status){
+ const o=db.orders.find(x=>x.id===id);
+ if(!o)return;
+ if(status==="Completed"&&!o.paid){
+  showNotice("Verify the bank payment before completing this order.");
+  dashboardTab("orders");return;
+ }
+ if(status==="Cancelled"&&o.status!=="Cancelled"){
+  o.items.forEach(i=>{
+   const p=db.products.find(x=>x.id===i.id);if(p)p.stock+=i.qty;
+  });
+ }
+ o.status=status;saveDB();dashboardTab("orders");renderProducts();
+}
+function applySettings(){
+ document.getElementById("footerEmail").textContent=db.settings.email||"";
+ document.getElementById("socialLinks").innerHTML=
+  ["instagram","facebook","tiktok","youtube"].filter(k=>db.settings[k])
+  .map(k=>`<a href="${escapeHTML(db.settings[k])}" target="_blank" rel="noopener">${k[0].toUpperCase()+k.slice(1)}</a>`).join("");
+ const video=document.getElementById("videoArea");
+ if(db.settings.video){
+  video.innerHTML=`<video controls playsinline src="${escapeHTML(db.settings.video)}"></video>`;
+ }else{
+  video.innerHTML='<p class="small">Our brand film will appear here.</p>';
+ }
+}
+function route(){
+ if(location.hash==="#owner"){
+  openOwner();
+ }else{
+  showStore();
+ }
+}
+document.getElementById("year").textContent=new Date().getFullYear();
+applySettings();renderProducts();updateCartCount();
+window.addEventListener("hashchange",route);
+route();
+</script>
+</body>
+</html>
